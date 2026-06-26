@@ -1,0 +1,42 @@
+package shoppersstack;
+
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+
+public class Shopper_profile {
+
+	@Test(enabled=false)
+	public void register()
+	{
+		RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"city\": \"Raichur\",\r\n"
+				+ "  \"country\": \"India\",\r\n"
+				+ "  \"email\": \"deemushtoor@gmail.com\",\r\n"
+				+ "  \"firstName\": \"deepa\",\r\n"
+				+ "  \"gender\": \"FEMALE\",\r\n"
+				+ "  \"lastName\": \"M\",\r\n"
+				+ "  \"password\": \"Deepa@23\",\r\n"
+				+ "  \"phone\": 9148191889\r\n"
+				+ "  \"state\": \"Karnataka\",\r\n"
+				+ "  \"zoneId\": \"ALPHA\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/shoppers").then().statusCode(201).log().all();
+	}
+	
+	@Test(priority = 0)
+	public void login()
+	{
+		RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"email\": \"deemushtoor@gmail.com\",\r\n"
+				+ "  \"password\": \"Deepa@23\",\r\n"
+				+ "  \"role\": \"SHOPPER\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/users/login").then().statusCode(200).log().all();
+	}
+	
+	@Test(enabled=false)
+	public void get()
+	{
+		
+	}
+	
+}

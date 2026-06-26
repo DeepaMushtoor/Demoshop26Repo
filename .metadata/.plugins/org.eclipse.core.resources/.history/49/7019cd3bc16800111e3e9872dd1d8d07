@@ -1,0 +1,41 @@
+package shoppersstack;
+
+import org.apache.commons.lang3.RandomStringUtils;
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+
+public class Shopper_profile {
+
+	@Test(enabled = true,priority=1)
+	public void register()
+	
+	{
+		//String randomemail=RandomStringUtils.randomAlphanumeric(8)+"@gmail.com";
+	//	System.out.println(randomemail);
+		RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"city\": \"Raichur\",\r\n"
+				+ "  \"country\": \"India\",\r\n"
+				+ "  \"email\": \"San687@gmail.com\",\r\n"
+				+ "  \"firstName\": \"deepa\",\r\n"
+				+ "  \"gender\": \"FEMALE\",\r\n"
+				+ "  \"lastName\": \"Mustooo\",\r\n"
+				+ "  \"password\": \"Deepa@23\",\r\n"
+				+ "  \"phone\": 9148191888\r\n"
+				+ "  \"state\": \"Karnataka\",\r\n"
+				+ "  \"zoneId\": \"ALPHA\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/shoppers").then().statusCode(201).log().all();
+	}
+	
+	@Test(enabled = false,priority=1)
+	public void login()
+	{
+		RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"email\": \"de787emushtoor251@gmail.com\",\r\n"
+				+ "  \"password\": \"Deepa@23\",\r\n"
+				+ "  \"role\": \"SHOPPER\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/users/login").then().statusCode(200).log().all();
+	}
+	
+	
+}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;DemoShop/src/test/resources/propertyFile/configfile&apos; to &apos;configfile.properties&apos;" description="Rename resource &apos;configfile&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/test/resources/propertyFile/configfile" name="configfile.properties" stamp="1779426679854" updateReferences="true"/>
+</session>

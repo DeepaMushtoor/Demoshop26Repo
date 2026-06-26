@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2026-06-19T16:44:12 IST" name="Default suite" finished-at="2026-06-19T16:44:16 IST" duration-ms="3460">
+    <groups>
+    </groups>
+    <test started-at="2026-06-19T16:44:12 IST" name="Default test" finished-at="2026-06-19T16:44:16 IST" duration-ms="3460">
+      <class name="apiScripts.RegisterAsShopperRunner">
+        <test-method signature="register()[pri:0, instance:apiScripts.RegisterAsShopperRunner@130d63be]" started-at="2026-06-19T16:44:12 IST" name="register" finished-at="2026-06-19T16:44:16 IST" duration-ms="3423" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- register -->
+      </class> <!-- apiScripts.RegisterAsShopperRunner -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>

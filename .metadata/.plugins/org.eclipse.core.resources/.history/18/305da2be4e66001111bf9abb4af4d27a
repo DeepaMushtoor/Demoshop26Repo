@@ -1,0 +1,28 @@
+package shoppersstack;
+
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+
+public class Shopper_profile {
+
+	@Test
+	public void Register()
+	{
+		RestAssured.given().given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"city\": \"string\",\r\n"
+				+ "  \"country\": \"string\",\r\n"
+				+ "  \"email\": \"string\",\r\n"
+				+ "  \"firstName\": \"string\",\r\n"
+				+ "  \"gender\": \"MALE\",\r\n"
+				+ "  \"lastName\": \"string\",\r\n"
+				+ "  \"password\": \"string\",\r\n"
+				+ "  \"phone\": 0,\r\n"
+				+ "  \"state\": \"string\",\r\n"
+				+ "  \"zoneId\": \"string\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/shoppers").then().statusCode(201).log().all();
+	}
+	
+	
+	
+}

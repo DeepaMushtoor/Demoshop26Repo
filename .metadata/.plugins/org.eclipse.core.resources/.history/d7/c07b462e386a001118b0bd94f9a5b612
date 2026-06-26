@@ -1,0 +1,50 @@
+package shoppersstack;
+
+import org.apache.commons.lang3.RandomStringUtils;
+import org.testng.annotations.Test;
+
+import io.restassured.RestAssured;
+import io.restassured.response.Response;
+
+public class Shopper_profile {
+
+	@Test(enabled = true,priority=0)
+	public void register()
+	
+	{
+		String randomEmail=RandomStringUtils.randomAlphanumeric(8)+"@gmail.com";
+		Response res = RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"city\": \"DEEPA\",\r\n"
+				+ "  \"country\": \"India\",\r\n"
+				+ "  \"email\": \"deepa67@gmail.com\",\r\n"
+				+ "  \"firstName\": \"Deepa\",\r\n"
+				+ "  \"gender\": \"FEMALE\",\r\n"
+				+ "  \"lastName\": \"Mushtoor\",\r\n"
+				+ "  \"password\": \"Datta@23\",\r\n"
+				+ "  \"phone\": 9148191889,\r\n"
+				+ "  \"state\": \"Karnataka\",\r\n"
+				+ "  \"zoneId\": \"ALPHA\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/shoppers").then().statusCode(201).extract().response();
+		System.out.println(res.statusCode());
+		System.out.println(res.time());
+		System.out.println(res.asPrettyString());
+	}
+	
+	@Test(enabled = true,priority=1)
+	public void login()
+	{
+		RestAssured.given().relaxedHTTPSValidation().body("{\r\n"
+				+ "  \"email\": \"deepa67@gmail.com\",\r\n"
+				+ "  \"password\": \"Datta@23\",\r\n"
+				+ "  \"role\": \"SHOPPER\"\r\n"
+				+ "}").contentType("application/json").when().post("https://www.shoppersstack.com/shopping/users/login").then().statusCode(200).log().all();
+	}
+		@Test(enabled=false,priority=2)
+	public void get()
+	{
+		RestAssured.given().relaxedHTTPSValidation().auth().preemptive().oauth2("eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZWVwYTY3QGdtYWlsLmNvbSBTSE9QUEVSIiwiZXhwIjoxNzgxNTY5MDg3LCJpYXQiOjE3ODE1MzMwODd9.cIdLTjPfphrhr-XmiEOeSxy0kFnYeB9gvsf6u1gqO6w").when().get("https://www.shoppersstack.com/shopping/shoppers/459550").then().statusCode(200).log().all();
+	}
+	
+	
+	
+}

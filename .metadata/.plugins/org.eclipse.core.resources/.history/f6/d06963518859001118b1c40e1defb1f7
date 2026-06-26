@@ -1,0 +1,40 @@
+package com.qa.demoshop.tests;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.qa.demoshop.base.BasePage;
+import com.qa.demoshop.dataproviders.RegisterDataProvider;
+
+public class RegisterTest extends BasePage{
+	
+	
+	@Test(priority=0)
+	public void verifyRegisterPage()
+	{
+		home.clickRegisterLink();
+		Assert.assertEquals(register.getRegisterHeader(), "Register");
+		System.out.println("Verified Register Page");
+	}
+	
+	@Test(priority=1)
+	public void registerShopper()
+	{
+		home.clickRegisterLink();
+		register.registerUser("FEMALE","admin", "adminer", "demoshopjsusjk2245@gmail.com", "admin@88", "admin@88");
+		Assert.assertEquals(register.getSuccessMsg(), "Your registration completed");
+		System.out.println(register.getSuccessMsg());
+	}
+	
+	@Test(priority=3,dataProvider="registerdata",dataProviderClass=RegisterDataProvider.class)
+	public void registerMultipleShopper(String gender,String fn,String ln,String email,String pass,String cpass)
+	{
+		home.clickRegisterLink();
+		register.registerUser(gender,fn,ln,email,pass,cpass);
+		Assert.assertEquals(register.getSuccessMsg(), "Your registration completed");
+		System.out.println(register.getSuccessMsg());
+	}
+	
+	
+	
+}

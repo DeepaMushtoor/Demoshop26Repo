@@ -1,0 +1,27 @@
+package apiScripts;
+
+import org.testng.annotations.Test;
+
+import pojo.Register_Shopper_POJO;
+
+public class RegisterAsShopperRunner {
+
+	
+	
+	@Test
+	public void register()
+	{
+		Register_Shopper_POJO rs=new Register_Shopper_POJO();
+		rs.setCity("Banglore");
+		rs.setCountry("India");
+		rs.setEmail("dee45@gmail.com");
+		rs.setFirstName("Deepa");
+		rs.setGender("FEMALE");
+		rs.setLastName("Mushtoor");
+		rs.setPassword("Deep*99");
+		rs.setPhone(9148191889l);
+		rs.setState("Karnataka");
+		rs.setZoneId("ALPHA");
+		
+	}
+}

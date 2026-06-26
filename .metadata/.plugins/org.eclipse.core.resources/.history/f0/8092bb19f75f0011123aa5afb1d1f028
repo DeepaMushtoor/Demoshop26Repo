@@ -1,0 +1,86 @@
+package com.qa.demoshop.tests;
+
+import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.qa.demoshop.base.BasePage;
+
+public class CheckOutTest extends BasePage {
+	static Logger log=LogManager.getLogger(CheckOutTest.class);
+
+	@Test(enabled=false)
+	public void verifyRegisterPage()
+	{
+		home.clickRegisterLink();
+		Assert.assertEquals(register.getRegisterHeader(), "Register");
+		System.out.println("Verified Register Page");
+		
+	}
+	
+	@Test(enabled=false)
+	public void registerShopper()
+	{
+		String randomEmail="varun"+RandomStringUtils.randomAlphanumeric(5)+"@gmail.com";
+		home.clickRegisterLink();
+		register.registerUser("FEMALE","admin", "adminer",randomEmail , "admin@88", "admin@88");
+		Assert.assertEquals(register.getSuccessMsg(), "Your registration completed");
+		System.out.println(register.getSuccessMsg());
+	}
+	@Test(enabled=false)
+	public void checkout()
+	{
+		home.clickOnBooks();
+		books.clickAddToCartOfFirstProduct();
+		home.clickShoppingCartLink();
+		cartPage.selectCountryVisibleText("India");
+		cartPage.clickOnTermsOfService();
+		cartPage.clickOnCheckOut();
+		System.out.println("Executed");
+		
+	}
+	
+	@Test(priority=0)
+	public void checkoutProduct()
+	{
+		String randomEmail="varun"+RandomStringUtils.randomAlphanumeric(5)+"@gmail.com";
+		home.clickRegisterLink();
+		register.registerUser("MALE", "VARUN", "Y", randomEmail, "123456@", "123456@");
+		log.info("==[USER IS REGISTERED]==");
+		home.clickOnBooks();
+		books.clickAddToCartOfFirstProduct();
+		home.clickShoppingCartLink();
+		cartPage.selectCountryVisibleText("India");
+		cartPage.clickOnTermsOfService();
+		cartPage.clickOnCheckOut();
+		checkout.enterBillingAddress("India", "Banglore","raj","560010", "9148191889");
+		checkout.clickOnShippingAddressContinue();
+		checkout.clickOnShippingMethodContinue();
+		checkout.clickOnPaymentMethodContinue();
+		checkout.paymentInformationContinue();
+		checkout.clickOnConfirmationOrder();
+		Assert.assertEquals(thankyou.getSuccessMessage(), "Your order has been successfully processed!");
+		log.info("===[Order is Confirmed]==");
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+	
+	
+	
+	
+	
+}

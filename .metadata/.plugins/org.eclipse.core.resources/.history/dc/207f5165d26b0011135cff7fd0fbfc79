@@ -1,0 +1,10 @@
+package GitPractPackage;
+
+public class GritPractClass {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
